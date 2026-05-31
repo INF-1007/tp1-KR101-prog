@@ -34,3 +34,34 @@ Prompts EXACTS :
 # TODO: Calcul pente et angle
 
 # TODO: Affichage exact (+ ligne depassement si necessaire)
+
+import math
+
+try:
+    hauteur_cm = float(input("Hauteur à franchir : "))
+    longueur_m = float(input("Longueur horizontale : "))
+
+    if hauteur_cm < 0 or longueur_m <= 0:
+        print("Erreur - donnees invalides.")
+    else:
+        hauteur_m = hauteur_cm / 100
+        
+        pente = (hauteur_m / longueur_m) * 100
+        angle_rad = math.atan(hauteur_m / longueur_m)
+        angle_deg = angle_rad * (180.0 / math.pi)
+
+        if pente <= 12.0:
+            conforme = "OUI"
+        else:
+            "NON"
+
+        print(f"Pente: {pente:.2f}%")
+        print(f"Angle: {angle_deg:.2f} deg")
+        print(f"Conforme: {conforme}")
+
+        if conforme == "NON":
+            depassement = pente - 12.0
+            print(f"Depassement: {depassement:.2f}%")
+
+except ValueError:
+    print("Erreur - donnees invalides.")
